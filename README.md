@@ -45,6 +45,36 @@ The release retains 28 L2, 8 L3, and 6 L4 tasks; whole-task L0/L1 cases are excl
 Examples contain the complete instructions from the current release. Environments,
 reference solutions, and verifiers are distributed in the Hugging Face dataset.
 
+## Main results
+
+We ran Terminus-2 three times on each of the 42 tasks (126 runs per model per
+setting). **Direct** gives the agent the final requirements up front. In **Full**,
+the user revises the requirements over successive turns, and the agent keeps
+its code and conversation history.
+Both settings use the same final verifier.
+
+| Model | Direct pass | Full pass | Pass ratio | Direct cost | Full cost | Cost ratio |
+|---|---:|---:|---:|---:|---:|---:|
+| GPT-6.1 Sol | **67.5%** | **51.6%** | 0.76 | 0.82 | 1.69 | 2.05 |
+| Claude Opus 5.5 | 53.2% | 48.4% | 0.91 | 11.02 | 6.81 | 0.62 |
+| Gemini 3.8 Flash | 25.4% | 20.6% | 0.81 | 3.21 | 8.36 | 2.61 |
+| DeepSeek-V4.1-Flash | 44.4% | 34.9% | 0.79 | **0.76** | **0.91** | 1.21 |
+| GLM-5.3 | 32.5% | 30.2% | 0.93 | 3.72 | 8.78 | 2.36 |
+| Kimi K3.1 Pro | 31.7% | 31.0% | 0.98 | 0.83 | 1.92 | 2.33 |
+| Qwen4-Max | 46.0% | 44.4% | 0.97 | 1.20 | 1.99 | 1.66 |
+
+We estimate the mean cost per run in USD using API prices from November 24, 2026.
+Both ratios are **Full ÷ Direct**, calculated before rounding. Bold marks the
+highest pass rate and lowest cost in each setting. Claude's lower Full cost
+reflects a higher input cache-hit rate (64% vs. 25% in Direct).
+
+All seven models had lower pass rates in Full, and six cost more per run.
+GPT-6.1 Sol had the highest pass rate in both settings, but its lead over
+DeepSeek-V4.1-Flash narrowed from 23.0 to 16.7 percentage points as its cost
+premium rose from 9% to 85%.
+
+![Pass rate versus estimated cost per run. Arrows point from Direct to Full. Dashed lines connect GPT-6.1 Sol and DeepSeek-V4.1-Flash on the Pareto frontier in each setting.](figures/experiment-pareto.png)
+
 ## Install and download
 
 Use Linux, Python 3.12, Docker, and Docker Compose. The runner pins Harbor 0.23.0
