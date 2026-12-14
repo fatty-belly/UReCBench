@@ -6,8 +6,8 @@ for the **same final behavior**, evaluated against the same final verifier.
 
 ![Two paths to the same final requirements: direct implementation and multi-round revision.](figures/task-and-evaluation.png)
 
-[Dataset on Hugging Face](https://huggingface.co/datasets/fatty-belly/adaptability-harbor) ·
-[Browse task instructions](https://huggingface.co/datasets/fatty-belly/adaptability-harbor/viewer/tasks/test) ·
+[Dataset on Hugging Face](https://huggingface.co/datasets/fatty-belly/UReCBench) ·
+[Browse task instructions](https://huggingface.co/datasets/fatty-belly/UReCBench/viewer/tasks/test) ·
 [Four examples](examples/README.md)
 
 ## Benchmark
@@ -76,7 +76,7 @@ You can also inspect these indexes with `datasets.load_dataset`:
 
 ```python
 from datasets import load_dataset  # optional: pip install datasets
-tasks = load_dataset("fatty-belly/adaptability-harbor", "tasks", split="test", token=True)
+tasks = load_dataset("fatty-belly/UReCBench", "tasks", split="test", token=True)
 ```
 
 ## Evaluation protocol
