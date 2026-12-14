@@ -63,16 +63,8 @@ hf auth login
 python -m evaluation.download_data --local-dir /data/benchmarks/urecbench-42
 ```
 
-**The dataset is expanded, not one `.tar.gz` archive.** Downloads are incremental.
-The command validates file checksums and restores executable permissions that HF
-snapshots do not preserve. Published `task.toml` files already include final
-workload-aware time budgets and workspace capture declarations; no instruction,
-verifier, or artifact-capture patching step is required.
 The default dataset revision is the frozen tag `urecbench-42-v1`.
-Use `--revision HF_COMMIT_OR_TAG` to select a specific revision. Keep data and solver
-outputs outside this code checkout. Individual environment assets may still be
-archives consumed by their Dockerfiles; these are build inputs, not the dataset
-packaging format.
+Use `--revision HF_COMMIT_OR_TAG` to select a specific revision.
 
 The HF page provides two browsing configurations:
 
@@ -80,20 +72,12 @@ The HF page provides two browsing configurations:
   Direct instruction, ordered Full instructions, budgets, and package paths.
 - **`requests`**: one row per user request, making long chains easier to browse.
 
-Hugging Face's [private Dataset Viewer](https://huggingface.co/docs/hub/datasets-viewer)
-requires a PRO account or a Team/Enterprise organization. Without that plan,
-authorized users can still browse the expanded files or read the Parquet indexes
-locally; public datasets support the online viewer.
-
 You can also inspect these indexes with `datasets.load_dataset`:
 
 ```python
 from datasets import load_dataset  # optional: pip install datasets
 tasks = load_dataset("fatty-belly/adaptability-harbor", "tasks", split="test", token=True)
 ```
-
-The Parquet indexes support browsing; the expanded Harbor directories are the
-executable benchmark. Private-dataset access restrictions also apply to its viewer.
 
 ## Evaluation protocol
 
