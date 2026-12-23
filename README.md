@@ -184,3 +184,20 @@ python -m unittest discover -s tests -v
 
 These tests exercise data integrity, path validation, and shared-verifier isolation
 without model calls. Benchmark tasks and results are not changed by the tests.
+
+## License and attribution
+
+Copyright 2026 OpenDCAI.
+
+OpenDCAI licenses its original contributions, including the evaluation code,
+tests, documentation and original benchmark material, under the
+[Apache License 2.0](LICENSE) to the extent it holds the necessary rights.
+
+Third-party materials retain their original licenses and restrictions.
+The isolation adapter backports [Harbor PR #1961](https://github.com/harbor-framework/harbor/pull/1961)
+from the [Apache-licensed Harbor project](https://github.com/harbor-framework/harbor/blob/main/LICENSE).
+The [task attribution index](https://huggingface.co/datasets/fatty-belly/UReCBench/blob/main/ATTRIBUTION.md)
+identifies the upstream sources and terms for all 42 families, including
+the examples in this repository. CC BY-NC 4.0 applies to upstream
+EvoCode-Bench material. JSHack in `sc-p03` is subject to the Human-Scale
+Source License 1.2.
